@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive navbar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+   <!-- Hamburger button -->
+<!--<div class="hamburger" id="hamburger">
+    ☰
+</div>--->
+<div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<!--overlay option-->
+<div class="overlay" id="overlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="close-btn" id="close-btn">×</div>
+
+    <div class="sidebar-profile">
+    <img src="https://i.pravatar.cc/100" alt="User" class="profile-img">
+    
+    <div class="profile-info">
+        <h4 class="profile-name">John Doe</h4>
+        <p class="profile-role">Administrator</p>
+    </div>
+
+    <span class="profile-status active"></span>
+</div>
+<div class="sidebar-search">
+    <i class="bx bx-search search-icon"></i>
+    <input type="text" placeholder="Search..." class="search-input">
+</div>
+    <div class="collapse-btn" id="collapse-btn">
+    <i class="fa-solid fa-angles-left"></i>
+</div>
+<div class="theme-toggle" id="theme-toggle">
+    <i class="fa-solid fa-sun"></i>
+</div>
+
+    <ul class="sidebar-menu">
+       <!-- <li><a href="#"><i class="fa-solid fa-house"></i>Home</a></li>-->
+<li><a href="#"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+
+        <li class="dropdown">
+            <a href="#" class="dropdown-btn"> <i class="fa-solid fa-briefcase"></i>
+              <span>Services</span> 
+            </a>
+            <ul class="dropdown-content">
+                <li><a href="#"><i class="fa-solid fa-paintbrush"></i>Web Design</a></li>
+                <li><a href="#"><i class="fa-solid fa-mobile-screen"></i>App Development</a></li>
+                <li><a href="#"><i class="fa-solid fa-chart-line"></i>SEO</a></li>
+            </ul>
+        </li>
+
+        <li class="dropdown">
+            <a href="#" class="dropdown-btn"><i class="fa-solid fa-box"></i>  <span>Products</span> </a>
+            <ul class="dropdown-content">
+                <li><a href="#"><i class="fa-solid fa-layer-group"></i>Templates</a></li>
+                <li><a href="#"><i class="fa-solid fa-palette"></i>Themes</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#"><i class="fa-solid fa-envelope"></i> <span>Contact</span> </a></li>
+    </ul>
+<div class="sidebar-footer">
+    <button class="footer-btn">
+        <i class="bx bx-cog"></i>
+        <span>Settings</span>
+    </button>
+
+    <button class="footer-btn logout">
+        <i class="bx bx-log-out"></i>
+        <span>Logout</span>
+    </button>
+</div>
+</aside>
+<script src="navbar.js"></script>
+</body>
+</html>

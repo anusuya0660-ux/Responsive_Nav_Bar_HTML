@@ -1,0 +1,488 @@
+:root {
+    --bg-color: linear-gradient(-20deg, #ddd6f3 0%, #faaca8 100%, #faaca8 100%);
+    --text-color: white;
+    --menu-bg: none;
+    --submenu-bg: #ddd;
+    --overlay-color: white;
+      --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.25);
+}
+.light-mode {
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(0, 0, 0, 0.12);
+}
+/* Light mode variables */
+.light-mode {
+    --bg-color: linear-gradient(-20deg, #ddd6f3 0%, #faaca8 100%, #faaca8 100%);
+    ;
+    --text-color: white;
+    --menu-bg: none;
+    --submenu-bg: #ddd;
+    --overlay-color: linear-gradient(-20deg, #ddd6f3 0%, #faaca8 100%, #faaca8 100%);
+    ;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+    transition: background 0.3s, color 0.3s, border 0.3s;
+}
+
+body {
+    background: #f3f3f3;
+
+    font-family: "Inter", sans-serif;
+
+
+}
+
+/* Hamburger Button */
+.hamburger {
+    height: 26px;
+    width: 35px;
+    font-size: 28px;
+    background: #111;
+    color: #fff;
+    padding: 12px 16px;
+    cursor: pointer;
+    position: relative;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1000;
+    border-radius: 10px;
+    transition: 0.3s;
+     box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    background-image: linear-gradient(-20deg, #ddd6f3 0%, #faaca8 100%, #faaca8 100%);
+}
+.hamburger span {
+    height: 4px;
+    width: 100%;
+    background: var(--text-color);
+    border-radius: 5px;
+    transition: 0.4s ease;
+    transform-origin: center;
+}
+.hamburger:hover {
+    transform: scale(1.05);
+}
+.hamburger.active span:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    /* Hidden */
+    width: 260px;
+    height: 100%;
+  /* Glass effect */
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-right: 1px solid var(--glass-border);
+    background-image: var(--bg-color);
+    color: var(--text-color);
+    padding: 25px 20px;
+    transition: 0.3s ease;
+    z-index: 999;
+    overflow-y: auto;
+    border-radius: 0 18px 18px 0;   /* rounded right edge */
+    box-shadow: 4px 0 20px rgba(0,0,0,0.15); /* soft shadow */
+}
+
+
+
+
+/* Show sidebar */
+.sidebar.open {
+    left: 0;
+}
+
+/* aligns icons nicely */
+.sidebar-menu a i {
+    margin-right: 10px;
+    width: 18px;
+}
+
+
+/* Close button */
+.close-btn {
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+    text-align: right;
+}
+
+/* Logo */
+.sidebar-logo {
+    margin: 20px 0;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+/* Menu */
+.sidebar-menu {
+    list-style: none;
+    margin-top: 20px;
+}
+
+
+.sidebar-menu li {
+    margin: 15px 0;
+}
+
+.sidebar-menu a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 12px 14px;
+   
+  border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.25s ease;
+    font-size: 15px;
+
+}
+
+.sidebar-menu a:hover {
+    color: #111;
+     background: var(--menu-bg);
+    transform: translateX(4px);  /* small slide effect */
+}
+
+/* Dropdown (Accordion Animation) */
+.dropdown-content {
+    max-height: 0;
+    overflow: hidden;
+    list-style: none;
+    padding-left: 20px;
+
+    background: var(--submenu-bg);
+
+margin-top: 8px;
+    border-radius: 10px;
+    transition: max-height 0.35s ease;
+}
+
+
+.dropdown-content li a {
+    font-size: 15px;
+    padding: 10px 12px;
+    background:var(--menu-bg);
+    margin: 6px 0;
+    border-radius: 8px;
+     transition: 0.25s;
+ 
+}
+
+.dropdown-content li a:hover {
+    color: #111;
+     background: var(--menu-bg);
+    transform: translateX(6px);
+}
+
+/* Active class (open accordion) */
+.dropdown-content.open {
+    max-height: 500px;
+    /* Enough space for the submenu */
+}
+
+
+/* Mobile Adjustments */
+@media(max-width: 600px) {
+    .sidebar {
+        width: 220px;
+    }
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--overlay-color);
+    backdrop-filter: blur(2px);
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(4px);
+    /* Blur background */
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 900;
+    /* Below sidebar, above everything else */
+}
+
+/* Active state (when sidebar opens) */
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/*Toggle Button*/
+.theme-toggle {
+    cursor: pointer;
+    font-size: 20px;
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+    color: var(--text-color);
+    transition: 0.3s;
+     margin-top: 10px;
+    background: var(--menu-bg);
+    width: 45px;
+}
+
+.theme-toggle:hover {
+    background: var(--menu-bg);
+     transform: scale(1.1);
+    background: var(--submenu-bg);
+}
+/*Add CSS for Collapse Button*/
+.collapse-btn {
+    cursor: pointer;
+    font-size: 18px;
+    padding: 8px;
+    width: 38px;
+    border-radius: 8px;
+    /*background: var(--menu-bg);*/
+    color: var(--text-color);
+    margin: 10px 0 20px 0;
+    transition: 0.3s;
+      background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+}
+
+.collapse-btn:hover {
+    background: var(--submenu-bg);
+    transform: scale(1.1);
+}
+
+
+/* COLLAPSED SIDEBAR */
+.sidebar.collapsed {
+    width: 70px;
+    padding: 25px 12px;
+}
+
+/* Hide text when collapsed */
+.sidebar.collapsed .sidebar-menu a span {
+    display: none;
+}
+
+/* Icons should center */
+.sidebar.collapsed .sidebar-menu a {
+    justify-content: center;
+}
+
+/* Dropdown icons removed in collapsed mode */
+.sidebar.collapsed .dropdown-btn i:last-child {
+    display: none;
+}
+
+/* Hide logo */
+.sidebar.collapsed .sidebar-logo {
+    display: none;
+}
+
+/* Center collapse button */
+.sidebar.collapsed .collapse-btn {
+    margin-left: 0;
+    align-self: center;
+}
+
+
+.dropdown-content {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+}
+
+.dropdown-content li a {
+    background: transparent;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 15px;
+    border-radius: 15px;
+
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+
+    transition: 0.3s ease;
+    position: relative;
+    animation: slideFade 0.4s ease forwards;
+}
+
+@keyframes slideFade {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.profile-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid var(--glass-border);
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+}
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.profile-role {
+    margin: 0;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+.profile-status {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    border: 2px solid var(--glass-border);
+}
+
+.profile-status.active {
+    background: #4caf50;
+}
+.profile-status.away {
+    background: #ffc107;
+}
+.profile-status.offline {
+    background: #f44336;
+}
+.sidebar.collapsed .profile-info {
+    display: none;
+}
+
+.sidebar.collapsed .profile-img {
+    width: 40px;
+    height: 40px;
+}
+
+.sidebar.collapsed .sidebar-profile {
+    justify-content: center;
+    padding: 10px;
+}
+.sidebar-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+}
+.search-icon {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+.search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 0.95rem;
+}
+.sidebar-search:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.sidebar-search:focus-within {
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.4);
+}
+.sidebar.collapsed .search-input {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-search {
+    justify-content: center;
+    padding: 12px;
+}
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 10px;
+}
+.footer-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 15px;
+    
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 0.95rem;
+    width: 100%;
+    color: var(--text-color);
+}
+.footer-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateX(4px);
+}
+.footer-btn i {
+    font-size: 1.3rem;
+}
+.footer-btn.logout {
+    border-color: rgba(255, 0, 0, 0.3);
+}
+
+.footer-btn.logout:hover {
+    background: rgba(255, 0, 0, 0.25);
+}
+.sidebar.collapsed .footer-btn span {
+    display: none;
+}
+
+.sidebar.collapsed .footer-btn {
+    justify-content: center;
+    padding: 12px;
+}
