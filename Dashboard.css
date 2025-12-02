@@ -1,0 +1,71 @@
+body {
+background: #f5f7fb;
+font-family: Arial, sans-serif;
+display: flex;
+height: 100vh;
+}
+
+
+/* MAIN DASH AREA */
+.main {
+flex: 1;
+padding: 25px;
+overflow-y: auto;
+}
+
+
+/* PAGE TITLE */
+.page-header {
+font-size: 1.8rem;
+font-weight: 700;
+margin-bottom: 25px;
+}
+
+
+/* GRID OF CARDS */
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+gap: 20px;
+}
+
+
+/* CARD */
+.card {
+background: #fff;
+border-radius: 16px;
+padding: 20px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+display: flex;
+flex-direction: column;
+}
+
+
+.card h3 {
+margin: 0 0 10px 0;
+font-size: 1.1rem;
+font-weight: 600;
+}
+
+
+.card .value {
+font-size: 2rem;
+font-weight: 700;
+margin-top: auto;
+}
+
+
+/* LARGE PANEL */
+.panel {
+background: #fff;
+margin-top: 30px;
+padding: 25px;
+border-radius: 18px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+
+.panel h2 {
+margin: 0 0 15px 0;
+font-size: 1.4rem;
+}
